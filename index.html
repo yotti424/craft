@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>クラフト成功確率</title>
+</head>
+
+<body>
+    <h1>よってぃーを崇めなさい</h1>
+    <!--レアリティを選ぶおおお-->
+    <div id="buttons">
+    <button data-value="0.64">common>uncommon</button>
+    <button data-value="0.32">uncommon>rare</button>
+    <button data-value="0.16">rare>epic</button>
+    <button data-value="0.08">epic>legendary</button>
+    <button data-value="0.04">legendary>mythic</button>
+    <button data-value="0.02">mythic>ultra</button>
+    <button data-value="0.01">ultra>super</button>
+    </div>
+    <input type="number" id="number" placeholder="個">
+    <button id="keisan">計算</button>
+    <p>期待値は<span id="kitai">0</span></p>
+    <button id="console">確認ボタン</button>
+    <p id="error"></p>
+    <style>
+        body{
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            background: #000000fd;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 40px;
+            color: aliceblue;
+        }
+
+        p{
+            color: white;
+        }
+    </style>
+    <script>
+        const buttons = document.querySelectorAll("#buttons button");
+        const kakuritu = document.getElementById("rare");
+        const button = document.getElementById("keisan");
+        const kosuu = document.getElementById("number");
+        const kakunin = document.getElementById("console");
+        const kekka = document.getElementById("kitai");
+
+        let selectedValue = null;
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+                //全部のボタンのactive外すお
+                buttons.forEach(b => b.classList.remove("active"));
+                
+                //押されたボタンをactiveにするお
+                button.classList.add("active");
+                
+                //値を保存するお
+                selectedValue = button.dataset.value;
+                
+            })
+        })
+
+        button.addEventListener("click", () => {
+            if (kosuu < 5) {
+                document.getElementById("error").textContent = "5以上にしてくれお";
+                return
+            }
+
+            else if (Number(kosuu.value) == 5) {
+                document.getElementById("kitai").textContent = Number(selectedValue);
+            }
+
+            else if (Number(kosuu.value == 6)) {
+                let AB = (1 - Number(selectedValue)) / 4;
+                let kitaichi = Number(selectedValue) * (1 + AB)
+                kekka.textContent = kitaichi;
+            }
+
+            else if (Number(kosuu.value == 7)) {
+                let AB = (1 - Number(selectedValue)) / 4;
+                let kitaichi = Number(selectedValue) * (1 + AB + AB ** 2);
+                kekka.textContent = kitaichi;
+            }
+            else if (Number(kosuu.value == 8)) {
+                let AB = (1 - Number(selectedValue)) / 4;
+                let kitaichi = Number(selectedValue) * (1 + AB + (AB ** 2) * 2 + AB ** 3);
+                kekka.textContent = kitaichi;
+            }
+            else if (Number(kosuu.value == 9)) {
+                let AB = (1 - Number(selectedValue)) / 4;
+                let kitaichi = Number(selectedValue) * (1 + AB + (AB ** 2) * 3 + (AB ** 3) * 3 + AB ** 4);
+                kekka.textContent = kitaichi;
+                
+            }
+            else if (Number(kosuu.value > 9)) {
+                let unko = 1 - Number(selectedValue);
+                let mainasu = 5 * Number(selectedValue) + 2.5 * unko;
+                let kitaichi = Number(kosuu.value) / mainasu * Number(selectedValue);
+                kekka.textContent = kitaichi;
+            }
+        })
+
+        //確認したいことあったらここに
+        kakunin.addEventListener("click", () => {
+            console.log(selectedValue)
+            console.log(kosuu.value)
+        })
+    </script>
+</body>
+
+</html>
